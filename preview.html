@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview — Selamat Ulang Tahun Vinny</title>
+  <style>
+    :root {
+      --bg: #fff8f5;
+      --card: #ffffff;
+      --text: #2a2122;
+      --muted: #6c595b;
+      --accent: #e05a6d;
+      --accent-dark: #be4154;
+      --soft: #fde8ec;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #fff1f3 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: rgba(42, 33, 34, 0.92);
+      color: #fff;
+      font-size: 0.85rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .preview-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-bar button,
+    .preview-bar label {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .preview-bar button:hover,
+    .preview-bar label:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 56px 20px 84px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 16px 64px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--accent-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .highlight { color: var(--accent); }
+
+    .subtitle {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+    }
+
+    .btn-primary, .btn-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(224, 90, 109, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--accent-dark);
+    }
+
+    .gallery-section h2 {
+      text-align: center;
+      font-size: 1.85rem;
+      margin-bottom: 24px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .photo-slot {
+      width: 100%;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #5c3b42;
+      background: linear-gradient(135deg, #fde2e4, #fad2e1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-slot.has-img img { display: block; }
+    .photo-slot.has-img span { display: none; }
+
+    .photo-card figcaption {
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    .letter-section { margin-top: 64px; }
+
+    .envelope-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 36px 26px;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.07);
+    }
+
+    .letter-content {
+      display: none;
+      text-align: left;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed #e6d5d8;
+      white-space: pre-line;
+    }
+
+    .letter-content.open { display: block; }
+
+    .credits-box {
+      margin-top: 56px;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-height: 180px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .credits-scroll {
+      animation: creditsScroll 16s linear infinite;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .credits-scroll .special-message {
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    @keyframes creditsScroll {
+      0% { transform: translateY(35%); }
+      100% { transform: translateY(-110%); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="preview-bar">
+    <span>Mode Preview Lokal (tanpa butuh `assets/` siap)</span>
+    <div class="preview-controls">
+      <button id="toggle-frame-btn" type="button">Simulasi HP</button>
+      <label for="photo-upload">Tes Foto Lokal</label>
+      <input id="photo-upload" type="file" accept="image/*" multiple hidden />
+      <button id="burst-btn" type="button">Confetti</button>
+    </div>
+  </div>
+
+  <div id="preview-shell">
+    <main class="container">
+      <section class="hero">
+        <p class="badge">Preview Ucapan</p>
+        <h1>Selamat Ulang Tahun, <span class="highlight">Vinny</span> ✨</h1>
+        <p class="subtitle">
+          Versi pratinjau cepat untuk cek tata letak, tombol surat, dan animasi sebelum dikirim.
+        </p>
+        <button id="celebrate-btn" class="btn-primary" type="button">Rayakan Sekarang 🎉</button>
+      </section>
+
+      <section class="gallery-section">
+        <h2>Momen Favorit</h2>
+        <div class="gallery-grid">
+          <figure class="photo-card">
+            <div class="photo-slot" style="background: linear-gradient(135deg, #fde2e4, #fff1e6);">
+              <span>Placeholder Foto 1</span>
+              <img alt="Foto 1" />
+            </div>
+            <figcaption>Kenangan pertama yang selalu bikin senyum.</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-slot" style="background: linear-gradient(135deg, #e0e7ff, #fae1dd);">
+              <span>Placeholder Foto 2</span>
+              <img alt="Foto 2" />
+            </div>
+            <figcaption>Cerita seru yang nggak pernah basi.</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-slot" style="background: linear-gradient(135deg, #fef3c7, #fde2e4);">
+              <span>Placeholder Foto 3</span>
+              <img alt="Foto 3" />
+            </div>
+            <figcaption>Harapan terbaik buat tahun ini.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="letter-section">
+        <div class="envelope-card">
+          <p style="font-size: 2.2rem;">💌</p>
+          <h3 style="margin: 8px 0 16px;">Surat Kecil</h3>
+          <button id="open-letter-btn" class="btn-secondary" type="button">Buka Surat</button>
+          <div id="letter-content" class="letter-content">
+            <p id="typewriter"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="credits-box" aria-label="Penutup">
+        <div class="credits-scroll">
+          <p>Terima kasih sudah membaca sampai akhir.</p>
+          <p class="special-message">Semoga semua rencana dan harapanmu dimudahkan.</p>
+          <p>— Dibuat di VS Code</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let rafId = null;
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    addEventListener("resize", resize);
+
+    function fireConfetti(n = 110) {
+      const palette = ["#e05a6d", "#f4a261", "#2a9d8f", "#e9c46a", "#8ecae6"];
+      for (let i = 0; i < n; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -12 - Math.random() * 120,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2 + Math.random() * 3.8,
+          rot: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 8,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+      if (!rafId) tick();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.y < canvas.height + 24);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      rafId = particles.length ? requestAnimationFrame(tick) : (ctx.clearRect(0, 0, canvas.width, canvas.height), null);
+    }
+
+    document.getElementById("celebrate-btn").addEventListener("click", () => fireConfetti(130));
+    document.getElementById("burst-btn").addEventListener("click", () => fireConfetti(90));
+
+    const toggleFrameBtn = document.getElementById("toggle-frame-btn");
+    const shell = document.getElementById("preview-shell");
+    let mobileSim = false;
+    toggleFrameBtn.addEventListener("click", () => {
+      mobileSim = !mobileSim;
+      shell.style.maxWidth = mobileSim ? "420px" : "none";
+      shell.style.margin = mobileSim ? "18px auto" : "0";
+      shell.style.border = mobileSim ? "10px solid #2a2122" : "none";
+      shell.style.borderRadius = mobileSim ? "34px" : "0";
+      shell.style.background = mobileSim ? "var(--bg)" : "transparent";
+      toggleFrameBtn.textContent = mobileSim ? "Mode Desktop" : "Simulasi HP";
+    });
+
+    document.getElementById("photo-upload").addEventListener("change", (e) => {
+      const slots = document.querySelectorAll(".photo-slot");
+      Array.from(e.target.files).slice(0, slots.length).forEach((file, idx) => {
+        const img = slots[idx].querySelector("img");
+        img.src = URL.createObjectURL(file);
+        slots[idx].classList.add("has-img");
+      });
+    });
+
+    const msg = "Selamat ulang tahun, Vinny! Semoga sehat selalu, makin tenang langkahnya, dan semua hal baik pelan-pelan tercapai.";
+    let started = false;
+    document.getElementById("open-letter-btn").addEventListener("click", (e) => {
+      e.target.style.display = "none";
+      document.getElementById("letter-content").classList.add("open");
+      fireConfetti(75);
+      if (started) return;
+      started = true;
+      const el = document.getElementById("typewriter");
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent += msg.charAt(i++);
+        if (i >= msg.length) clearInterval(timer);
+      }, 26);
+    });
+  </script>
+</body>
+</html>

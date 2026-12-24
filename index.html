@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Vinny Aulia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUDIO BACKSOUND (AUTOPLAY + LOOP) -->
+    <audio id="bg-music" autoplay loop>
+        <source src="assets/musik-latar.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- KANVAS UNTUK ANIMASI PARTY POPPER / CONFETTI -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="cinema-container">
+        
+        <!-- LAYAR 1: COUNTDOWN -->
+        <section id="screen-1" class="screen active">
+            <div class="card-border">
+                <div class="ticket-icon">🎟️</div>
+                <h1 class="gold-text title">Her Special Day<br>Is Coming</h1>
+                <p class="subtitle"><em>sesuatu yang indah<br>sedang menantikan mu</em></p>
+                
+                <div class="countdown-box">
+                    <div class="time-unit"><span id="days">00</span><small>Hari</small></div>
+                    <span class="colon">:</span>
+                    <div class="time-unit"><span id="hours">00</span><small>Jam</small></div>
+                    <span class="colon">:</span>
+                    <div class="time-unit"><span id="minutes">00</span><small>Menit</small></div>
+                    <span class="colon">:</span>
+                    <div class="time-unit"><span id="seconds">00</span><small>Detik</small></div>
+                </div>
+
+                <p id="wait-text" class="wait-text">Tunggu Hingga<br>Waktunya Habis</p>
+                <!-- Tombol ini disembunyikan secara default dan HANYA muncul saat waktu habis -->
+                <button id="btn-enter" class="btn-primary" style="display: none; margin-top: 25px;" onclick="startExperience('screen-2')">Masuk Bioskop 🎟️</button>
+            </div>
+        </section>
+
+        <!-- LAYAR 2: PILIH NOMOR FAVORIT -->
+        <section id="screen-2" class="screen">
+            <div class="card-border">
+                <h2 class="gold-text">Pilih Nomor<br>Favorit Mu</h2>
+                <div class="number-grid">
+                    <button class="num-btn" onclick="checkCode('170804')">170804</button>
+                    <button class="num-btn" onclick="checkCode('251203')">251203</button>
+                    <button class="num-btn" onclick="checkCode('172118')">172118</button>
+                    <button class="num-btn" onclick="checkCode('172117')">172117</button>
+                    <button class="num-btn" onclick="checkCode('110022')">110022</button>
+                    <button class="num-btn" onclick="checkCode('252118')">252118</button>
+                </div>
+                <p id="error-msg" class="error-msg"></p>
+            </div>
+        </section>
+
+        <!-- LAYAR 3: WELCOME / PANGGUNG -->
+        <section id="screen-3" class="screen stage-bg">
+            <div class="card-border stage-content">
+                <h1 class="gold-text main-title">HAPPY<br>BIRTHDAY<br><span class="name">VINNY AULIA</span></h1>
+                <p class="date-text">25 12 2026</p>
+                <button class="btn-primary" onclick="goToScreen('screen-4')">Masuk Bioskop 🎟️</button>
+            </div>
+        </section>
+
+        <!-- LAYAR 4: NOW SHOWING (MENU UTAMA) -->
+        <section id="screen-4" class="screen">
+            <div class="card-border">
+                <h2 class="gold-text glowing">NOW<br>SHOWING</h2>
+                <div class="theater-grid">
+                    <button class="theater-card" onclick="goToScreen('teater-1')">
+                        <span class="icon">🎞️</span><small>Teater 1</small><strong>Kenangan</strong>
+                    </button>
+                    <button class="theater-card" onclick="goToScreen('teater-2')">
+                        <span class="icon">🍿</span><small>Teater 2</small><strong>Pesan</strong>
+                    </button>
+                    <button class="theater-card" onclick="goToScreen('teater-3')">
+                        <span class="icon">🎂</span><small>Teater 3</small><strong>Kue</strong>
+                    </button>
+                    <button class="theater-card" onclick="openTeater4()">
+                        <span class="icon">🎧</span><small>Teater 4</small><strong>Soundtrack</strong>
+                    </button>
+                    <button class="theater-card full-width" onclick="goToScreen('teater-5')">
+                        <span class="icon">🎬</span><small>Teater 5</small><strong>Credits</strong>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEATER 1: KENANGAN (FILM ROLL 50 FOTO) -->
+        <section id="teater-1" class="screen">
+            <div class="card-border">
+                <h2 class="gold-text theater-title">Teater 1<br>Kenangan</h2>
+                
+                <div class="film-strip">
+                    <button class="roll-btn prev" onclick="changePhoto(-1)">&#10094;</button>
+                    <div class="film-frame">
+                        <img id="gallery-img" src="assets/foto (1).jpg" alt="Kenangan">
+                        <p id="gallery-caption" class="photo-caption">Kenangan 1 / 50</p>
+                    </div>
+                    <button class="roll-btn next" onclick="changePhoto(1)">&#10095;</button>
+                </div>
+
+                <button class="btn-back" onclick="goToScreen('screen-4')">&#8592; Kembali ke Menu</button>
+            </div>
+        </section>
+
+        <!-- TEATER 2: PESAN -->
+        <section id="teater-2" class="screen">
+            <div class="card-border">
+                <h2 class="gold-text theater-title">Teater 2<br>Pesan</h2>
+                
+                <div class="scene-buttons">
+                    <button class="scene-btn" onclick="showMessage(1)">
+                        <span>🎬</span> <div><small>Scene 1</small><br><strong>Terimakasih</strong></div>
+                    </button>
+                    <button class="scene-btn" onclick="showMessage(2)">
+                        <span>🤍</span> <div><small>Scene 2</small><br><strong>Doa buat kamu</strong></div>
+                    </button>
+                    <button class="scene-btn" onclick="showMessage(3)">
+                        <span>⭐</span> <div><small>Scene 3</small><br><strong>Aku bangga</strong></div>
+                    </button>
+                </div>
+
+                <div class="message-box">
+                    <p id="pesan-text">Pilih salah satu scene di atas...</p>
+                </div>
+
+                <button class="btn-back" onclick="goToScreen('screen-4')">&#8592; Kembali ke Menu</button>
+            </div>
+        </section>
+
+        <!-- TEATER 3: KUE & TIUP LILIN -->
+        <section id="teater-3" class="screen">
+            <div class="card-border">
+                <h2 class="gold-text theater-title">TEATER 3 KUE</h2>
+                <p class="subtitle-small">BUAT 1 PERMINTAAN</p>
+
+                <div class="cake-container">
+                    <div class="candles">
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                    </div>
+                    <div class="cake-top">23</div>
+                    <div class="cake-bottom"></div>
+                    <div class="cake-plate"></div>
+                </div>
+
+                <button id="blow-btn" class="btn-primary" onclick="blowCandles()">💨 Tiup Lilin</button>
+                <p id="wish-text" class="wish-text">Make A Wish.. Semoga yang kamu harapkan terjadi</p>
+
+                <button class="btn-back" onclick="goToScreen('screen-4')">&#8592; Kembali ke Menu</button>
+            </div>
+        </section>
+
+        <!-- TEATER 4: SOUNDTRACK (VIDEO) -->
+        <section id="teater-4" class="screen">
+            <div class="card-border">
+                <h2 class="gold-text theater-title">TEATER 4<br>SOUNDTRACK</h2>
+
+                <div class="video-wrapper">
+                    <video id="my-video" controls playsinline preload="metadata">
+                        <source src="assets/video.mp4" type="video/mp4">
+                        Browser kamu tidak mendukung pemutar video.
+                    </video>
+                </div>
+
+                <button class="btn-back" onclick="closeTeater4()">&#8592; Kembali ke Menu</button>
+            </div>
+        </section>
+
+        <!-- TEATER 5: CREDITS (STAR WARS STYLE) -->
+        <section id="teater-5" class="screen">
+            <div class="card-border credits-border">
+                <h2 class="gold-text theater-title">TEATER 5<br>CREDITS</h2>
+
+                <div class="credits-container">
+                    <div class="credits-scroll">
+                        <h3 class="gold-text">HAPPY BIRTHDAY</h3>
+                        <h2>SAYANG</h2>
+                        <br>
+                        <p><strong>Pemeran Utama</strong><br>Vinny Aulia</p>
+                        <br>
+                        <p><strong>Sutradara & Penulis</strong><br>By Jwan</p>
+                        <br>
+                        <div class="special-message">
+                            <p class="gold-text" style="font-size: 1.15em; margin-bottom: 4px;"><strong>To My Favorite Person, Vinny Aulia (Abe) ❤️</strong></p>
+                            <p style="font-style: italic; opacity: 0.85; margin-bottom: 18px;">December 25, 2026 — Your 23rd Chapter</p>
+
+                            <p>Happy birthday, sayangku, Abe.</p>
+
+                            <p>Hari ini adalah hari spesial kamu, hari ketika seseorang yang begitu berharga buatku bertambah usia. Rasanya ada banyak sekali hal yang ingin aku sampaikan, sampai terkadang aku sendiri bingung harus mulai dari mana. Tapi satu hal yang paling ingin kamu tahu adalah betapa bersyukurnya aku karena sampai hari ini masih diberikan kesempatan untuk mengenal, menyayangi, dan menjalani banyak hal bersamamu.</p>
+
+                            <p>Terima kasih sudah hadir dalam hidupku. Terima kasih sudah menjadi seseorang yang memberikan banyak warna dalam hari-hariku. Terima kasih untuk setiap tawa, cerita, perhatian, waktu, dan hal-hal sederhana yang mungkin terlihat biasa, tetapi punya arti besar buatku. Aku bersyukur karena dari sekian banyak kemungkinan dalam hidup, aku bisa bertemu dengan kamu dan menjadikanmu seseorang yang begitu berarti. Aku mungkin nggak selalu bisa menunjukkan atau mengungkapkan seberapa besar rasa sayangku, tetapi percayalah, kehadiranmu adalah salah satu hal yang paling aku syukuri.</p>
+
+                            <p>Sayang, di hari ulang tahunmu ini, aku juga ingin meminta maaf. Maaf untuk segala kesalahan dan kekuranganku selama kita bersama. Maaf kalau selama ini aku sering membuatmu kecewa, baik melalui perkataan maupun sikapku. Terlebih lagi untuk semua kekecewaan yang kamu rasakan di tahun kemarin. Aku tahu mungkin ada hal-hal yang masih membekas dan nggak mudah untuk dilupakan. Aku benar-benar minta maaf, sayang. Aku nggak ingin menganggap semua itu sebagai sesuatu yang sepele, apalagi berpura-pura bahwa semuanya baik-baik saja. Aku sadar bahwa menyayangi seseorang bukan hanya tentang mengatakan cinta, tetapi juga tentang bagaimana kita memperlakukan, menghargai, memahami, dan menjaga perasaannya. Aku masih banyak belajar, dan aku ingin menjadi seseorang yang lebih baik untuk diriku sendiri maupun untuk hubungan kita.</p>
+
+                            <p>Di usiamu yang ke-23 ini, aku ingin kamu tahu bahwa aku bangga sama kamu. Bangga dengan semua hal yang sudah kamu lewati, dengan perjuanganmu, dengan setiap usaha yang mungkin nggak selalu dilihat orang lain, dan dengan dirimu yang tetap berusaha berjalan meskipun terkadang keadaan nggak mudah. Aku tahu kamu juga punya hari-hari ketika semuanya terasa melelahkan, ketika kamu mungkin mempertanyakan kemampuanmu sendiri, atau merasa belum menjadi seseorang yang cukup baik. Tapi, sayang, jangan pernah merasa bahwa dirimu nggak berguna. Jangan pernah berpikir bahwa keberadaanmu nggak berarti. Kamu berharga, jauh lebih berharga daripada yang mungkin terkadang kamu pikirkan. Kamu nggak harus selalu berhasil, nggak harus selalu kuat, dan nggak harus selalu terlihat baik-baik saja untuk bisa menjadi seseorang yang pantas dicintai.</p>
+
+                            <p>Aku berdoa semoga di usia yang baru ini kamu selalu diberikan kesehatan, kebahagiaan, ketenangan hati, dan rezeki yang luas. Semoga setiap hal baik yang sedang kamu perjuangkan bisa menemukan jalannya. Semoga impian-impianmu satu per satu bisa menjadi kenyataan. Kalau nanti ada hari ketika semuanya terasa berat, semoga kamu selalu punya alasan untuk bertahan dan kembali percaya bahwa hal-hal baik masih menunggumu di depan sana. Aku ingin melihat kamu tumbuh, berkembang, meraih banyak hal yang kamu impikan, dan menikmati hasil dari semua usaha yang selama ini kamu lakukan.</p>
+
+                            <p>Untuk hubungan kita, aku punya satu harapan sederhana: semoga kita bisa terus bersama dan nggak berhenti belajar untuk saling mencintai dengan lebih baik. Aku nggak berharap hubungan kita selalu berjalan sempurna, karena aku tahu kita berdua masih punya kekurangan dan masih bisa melakukan kesalahan. Akan ada hari ketika kita berbeda pendapat, salah paham, atau mungkin tanpa sengaja saling menyakiti. Tapi aku berharap, ketika hari-hari seperti itu datang, kita nggak mudah menyerah satu sama lain. Semoga kita bisa lebih banyak mendengarkan daripada menghakimi, lebih banyak memahami daripada menyalahkan, dan lebih memilih memperbaiki daripada meninggalkan.</p>
+
+                            <p>Aku ingin kita tumbuh bersama, bukan saling menuntut untuk menjadi sempurna. Aku ingin kita sama-sama belajar dari kesalahan, memperbaiki apa yang masih kurang, dan membangun hubungan yang lebih sehat dari hari ke hari. Aku ingin kita menjadi tempat pulang satu sama lain, tempat di mana kita bisa bercerita tanpa takut dihakimi, menjadi diri sendiri tanpa harus berpura-pura, dan merasa tenang karena tahu ada seseorang yang mau mendengarkan. Aku ingin kamu merasa aman bersamaku, sebagaimana aku juga ingin terus menemukan ketenangan bersamamu.</p>
+
+                            <p>Dan kalau suatu hari kamu merasa lelah, merasa dunia sedang nggak berpihak kepadamu, atau merasa bahwa kamu harus menghadapi semuanya sendirian, aku harap kamu ingat bahwa kamu punya aku. Aku mungkin nggak selalu punya jawaban untuk semua masalahmu, nggak selalu tahu cara terbaik untuk membuat semuanya terasa lebih mudah, tetapi aku ingin tetap ada. Aku ingin mendengarkan ceritamu, menemanimu melewati hari-hari sulit, ikut bahagia atas pencapaian kecil maupun besar yang kamu raih, dan mendukungmu ketika kamu sedang berusaha mengejar sesuatu. Kamu nggak harus menghadapi semuanya sendirian, sayang.</p>
+
+                            <p>Abe, terima kasih karena masih bertahan, masih berusaha, dan masih menjadi bagian dari perjalanan hidupku. Aku nggak tahu bagaimana cerita kita akan berjalan di masa depan, tetapi aku berharap masih ada banyak halaman yang bisa kita tulis bersama. Masih banyak tawa yang ingin aku dengar, cerita yang ingin aku dengarkan, tempat yang ingin kita kunjungi, dan kenangan yang ingin kita ciptakan. Aku ingin suatu hari nanti kita bisa melihat kembali perjalanan ini dan tersenyum karena ternyata kita sudah melewati begitu banyak hal bersama.</p>
+
+                            <p>Sekali lagi, selamat ulang tahun yang ke-23, Vinny Aulia. Semoga tahun ini menjadi salah satu bab terbaik dalam hidupmu. Jangan terlalu keras pada dirimu sendiri, jangan meragukan betapa berharganya dirimu, dan jangan lupa memberikan waktu untuk dirimu sendiri beristirahat dan bahagia.</p>
+
+                            <p>Aku sayang kamu, lebih dari yang mungkin bisa aku jelaskan melalui tulisan ini. Maaf untuk segala kekuranganku, terima kasih untuk segala hal yang sudah kamu berikan, dan semoga kita masih punya banyak kesempatan untuk saling membahagiakan.</p>
+
+                            <p><strong>Happy birthday, my favorite person. I am proud of you, I am grateful for you, and I will always wish the best for you.</strong></p>
+
+                            <p><strong>Love you, Babe. Always.</strong> 🤍</p>
+                        </div>
+                        <br>
+                        <p><strong>Soundtrack</strong><br>Bruno Major - Nothing</p>
+                        <br>
+                        <p><strong>Tahun Rilis</strong><br>25 Desember 2026</p>
+                        <br><br>
+                        <p class="gold-text">~ THE END ~</p>
+                    </div>
+                </div>
+
+                <button class="btn-back" onclick="goToScreen('screen-4')">&#8592; Kembali ke Menu</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
